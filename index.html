@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171411">
+<title>EMBER — Specialty Coffee</title>
+<meta name="description" content="Discover exceptional specialty coffee at EMBER. Crafted with passion, served with warmth.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #171411;
+  --surface: #211c17;
+  --cream: #f4eee5;
+  --muted: #a99b8a;
+  --gold: #c99b62;
+  --line: rgba(244,238,229,.13);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; cursor: pointer; }
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  padding: 25px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  letter-spacing: 5px;
+  font-weight: 600;
+}
+
+.logo span { color: var(--gold); }
+
+nav { display: flex; gap: 35px; }
+
+nav a {
+  font-size: 13px;
+  color: #ddd2c5;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+.header-btn, .primary-btn {
+  background: var(--gold);
+  color: #1b1510;
+  padding: 13px 22px;
+  border: none;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.header-btn:hover, .primary-btn:hover {
+  background: #e3b77e;
+  transform: translateY(-3px);
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: none;
+  border: 0;
+  font-size: 26px;
+}
+
+.hero {
+  min-height: 760px;
+  height: 100vh;
+  max-height: 950px;
+  display: flex;
+  align-items: center;
+  padding: 120px 10% 70px;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(15,12,10,.95) 0%, rgba(15,12,10,.76) 45%, rgba(15,12,10,.12) 100%),
+    url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content { max-width: 650px; }
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+h1 span { color: var(--gold); }
+
+.hero p {
+  color: #c4b9ac;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 450px;
+  margin-bottom: 35px;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 10%;
+  color: #c4b9ac;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+section { padding: 110px 9%; }
+
+.section-head {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-head h2 {
+  font-size: clamp(36px, 5vw, 55px);
+  margin-bottom: 15px;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.menu-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: .4s;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  transition: .5s;
+}
+
+.menu-card:hover img { transform: scale(1.04); }
+
+.menu-info { padding: 25px; }
+
+.menu-info h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.menu-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 45px;
+}
+
+.price {
+  display: block;
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.about {
+  background: #211c17;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+}
+
+.about h2 {
+  font-size: clamp(38px, 5vw, 58px);
+  margin-bottom: 25px;
+}
+
+.about p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  text-align: center;
+}
+
+.feature {
+  padding: 30px 15px;
+  border: 1px solid var(--line);
+}
+
+.feature span {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.feature h3 { font-size: 21px; margin-bottom: 10px; }
+
+.feature p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.contact {
+  text-align: center;
+  background:
+    linear-gradient(rgba(20,15,11,.8), rgba(20,15,11,.9)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80') center/cover;
+}
+
+.contact h2 { font-size: clamp(40px, 6vw, 65px); margin-bottom: 20px; }
+
+.contact p {
+  color: #c4b9ac;
+  margin-bottom: 35px;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 45px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+}
+
+footer p { color: var(--muted); font-size: 12px; }
+
+footer .logo { font-size: 22px; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 800px) {
+  header { padding: 20px 6%; }
+  .menu-toggle { display: block; }
+  .header-btn { display: none; }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #211c17;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  nav.open { display: flex; }
+
+  .hero {
+    min-height: 720px;
+    height: 90vh;
+    background-position: 58% center;
+    padding-left: 7%;
+  }
+
+  .hero-bottom { left: 7%; }
+
+  section { padding: 75px 6%; }
+
+  .menu-grid { grid-template-columns: 1fr; gap: 20px; }
+
+  .menu-card img { height: 260px; }
+
+  .about { grid-template-columns: 1fr; gap: 35px; }
+
+  .about img { height: 320px; }
+
+  .features { grid-template-columns: 1fr; }
+
+  .gallery { grid-template-columns: 1fr 1fr; }
+
+  .gallery img { height: 180px; }
+
+  footer { flex-direction: column; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo">EMBER<span>.</span></a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+  <nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#menu">Our Menu</a>
+    <a href="#about">Our Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a href="#menu" class="header-btn">EXPLORE MENU</a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <div class="eyebrow">SPECIALTY COFFEE · EST. 2026</div>
+
+    <h1>Every cup.<br> A little <span>magic.</span></h1>
+
+    <p>
+      More than coffee. A place to slow down,
+      connect, and enjoy the little moments
+      that make life beautiful.
+    </p>
+
+    <a href="#menu" class="primary-btn">DISCOVER OUR MENU ↗</a>
+  </div>
+
+  <div class="hero-bottom">CRAFTED WITH PASSION · SERVED WITH LOVE</div>
+</section>
+
+<section id="menu">
+  <div class="section-head reveal">
+    <div class="eyebrow">OUR SELECTION</div>
+    <h2>Made to be savored.</h2>
+    <p>Carefully crafted drinks, made just for you.</p>
+  </div>
+
+  <div class="menu-grid">
+
+    <article class="menu-card reveal">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Iced latte">
+      <div class="menu-info">
+        <h3>Iced Latte</h3>
+        <p>Rich espresso, silky milk and refreshing ice.</p>
+        <span class="price">₴95</span>
+      </div>
+    </article>
+
+    <article class="menu-card reveal">
+      <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85" alt="Cappuccino">
+      <div class="menu-info">
+        <h3>Cappuccino</h3>
+        <p>Perfect espresso with smooth, creamy foam.</p>
+        <span class="price">₴85</span>
+      </div>
+    </article>
+
+    <article class="menu-card reveal">
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" alt="Espresso">
+      <div class="menu-info">
+        <h3>Classic Espresso</h3>
+        <p>Bold, intense and full of character.</p>
+        <span class="price">₴65</span>
+      </div>
+    </article>
+
+    <article class="menu-card reveal">
+      <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85" alt="Caramel coffee">
+      <div class="menu-info">
+        <h3>Caramel Latte</h3>
+        <p>Espresso, velvety milk and sweet caramel.</p>
+        <span class="price">₴110</span>
+      </div>
+    </article>
+
+    <article class="menu-card reveal">
+      <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85" alt="Chocolate drink">
+      <div class="menu-info">
+        <h3>Hot Chocolate</h3>
+        <p>Deep chocolate flavor with creamy milk.</p>
+        <span class="price">₴100</span>
+      </div>
+    </article>
+
+    <article class="menu-card reveal">
+      <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=85" alt="Coffee and pastry">
+      <div class="menu-info">
+        <h3>Morning Combo</h3>
+        <p>Your favorite coffee served with fresh pastry.</p>
+        <span class="price">₴145</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="reveal">
+    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85" alt="Cozy coffee shop interior">
+  </div>
+
+  <div class="reveal">
+    <div class="eyebrow">OUR STORY</div>
+    <h2>A warm place in a busy world.</h2>
+    <p>
+      At EMBER, we believe great coffee is about
+      more than what's in your cup. It's about
+      the atmosphere, the people and the moments
+      we share.
+    </p>
+    <p>
+      Every bean is carefully selected.
+      Every drink is prepared with attention.
+      Every guest matters.
+    </p>
+    <a href="#contact" class="primary-btn">COME SAY HELLO ↗</a>
+  </div>
+</section>
+
+<section>
+  <div class="section-head reveal">
+    <div class="eyebrow">THE EMBER EXPERIENCE</div>
+    <h2>Little things. Big difference.</h2>
+  </div>
+
+  <div class="features">
+    <div class="feature reveal">
+      <span>☕</span>
+      <h3>Quality First</h3>
+      <p>Selected beans and carefully crafted drinks.</p>
+    </div>
+
+    <div class="feature reveal">
+      <span>✦</span>
+      <h3>Made with Care</h3>
+      <p>Every cup gets the attention it deserves.</p>
+    </div>
+
+    <div class="feature reveal">
+      <span>♡</span>
+      <h3>Good Atmosphere</h3>
+      <p>A cozy place to meet, work and relax.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-head reveal">
+    <div class="eyebrow">A GLIMPSE INSIDE</div>
+    <h2>Moments at EMBER.</h2>
+  </div>
+
+  <div class="gallery reveal">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=85" alt="Coffee preparation">
+    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=85" alt="Coffee shop">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85" alt="Fresh coffee">
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow">YOUR TABLE IS WAITING</div>
+  <h2>Let's make it a good day.</h2>
+  <p>Great coffee. Good people. Better moments.<br>Come visit us.</p>
+  <a href="mailto:hello@example.com" class="primary-btn">GET IN TOUCH ↗</a>
+</section>
+
+</main>
+
+<footer>
+  <a href="#" class="logo">EMBER<span>.</span></a>
+  <p>© 2026 EMBER COFFEE. CONCEPT PROJECT BY RUVEXAL.</p>
+  <p>CRAFTED WITH PASSION.</p>
+</footer>
+
+<script>
+const toggle = document.getElementById('menuToggle');
+const navigation = document.getElementById('navigation');
+
+toggle.addEventListener('click', () => {
+  navigation.classList.toggle('open');
+  toggle.textContent =
+    navigation.classList.contains('open') ? '✕' : '☰';
+});
+
+document.querySelectorAll('#navigation a').forEach(link => {
+  link.addEventListener('click', () => {
+    navigation.classList.remove('open');
+    toggle.textContent = '☰';
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
