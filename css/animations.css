@@ -1,1 +1,149 @@
 
+/* ========================================
+   EMBER — ANIMATIONS
+   ======================================== */
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity .8s ease,
+    transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FADE IN */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* SLIDE UP */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SLIDE DOWN */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HERO ANIMATIONS */
+
+.hero-content {
+  animation: slideUp 1s ease forwards;
+}
+
+.hero-bottom {
+  animation: fadeIn 1.5s ease forwards;
+}
+
+/* BUTTON ANIMATIONS */
+
+.primary-btn,
+.header-btn {
+  transition:
+    background .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.primary-btn:hover,
+.header-btn:hover {
+  box-shadow: 0 8px 25px rgba(201, 155, 98, .2);
+}
+
+/* MENU CARD ANIMATIONS */
+
+.menu-card {
+  transition:
+    transform .4s ease,
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+.menu-card:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+}
+
+.menu-card img {
+  transition: transform .6s ease;
+}
+
+/* GALLERY ANIMATIONS */
+
+.gallery img {
+  transition:
+    transform .5s ease,
+    filter .5s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.03);
+  filter: brightness(1.1);
+}
+
+/* NAVIGATION ANIMATIONS */
+
+nav a {
+  transition:
+    color .3s ease,
+    opacity .3s ease;
+}
+
+/* FEATURE ANIMATIONS */
+
+.feature {
+  transition:
+    transform .4s ease,
+    border-color .4s ease;
+}
+
+.feature:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
