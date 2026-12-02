@@ -5,358 +5,225 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171411">
-
   <title>EMBER — Specialty Coffee</title>
-
-  <meta
-    name="description"
-    content="Discover exceptional specialty coffee at EMBER. Crafted with passion, served with warmth."
-  >
-
-  <!-- GOOGLE FONTS -->
+  <meta name="description" content="Discover exceptional specialty coffee at EMBER. Crafted with passion, served with warmth.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- CSS FILES -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- JAVASCRIPT FILES -->
-
   <script src="js/navigation.js" defer></script>
   <script src="js/animations.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/cart.js" defer></script>
-
 </head>
 
 <body>
 
-  <!-- HEADER -->
+<header>
+  <a href="#home" class="logo">EMBER<span>.</span></a>
 
-  <header>
-    <a href="#home" class="logo">EMBER<span>.</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
 
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      aria-label="Open menu"
-      aria-expanded="false"
-    >
-      ☰
-    </button>
+  <nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#menu">Our Menu</a>
+    <a href="#about">Our Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-    <nav id="navigation">
-      <a href="#home">Home</a>
-      <a href="#menu">Our Menu</a>
-      <a href="#about">Our Story</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <button class="header-btn cart-trigger" id="cartToggle" type="button">
+    BAG (<span id="cartCount">0</span>)
+  </button>
+</header>
 
-    <a href="#menu" class="header-btn">EXPLORE MENU</a>
-  </header>
+<main>
 
-  <main>
+  <section class="hero" id="home">
+    <div class="hero-content reveal">
+      <div class="eyebrow">SPECIALTY COFFEE · EST. 2026</div>
+      <h1>Every cup.<br>A little <span>magic.</span></h1>
+      <p>More than coffee. A place to slow down, connect, and enjoy the little moments that make life beautiful.</p>
+      <a href="#menu" class="primary-btn">DISCOVER OUR MENU ↗</a>
+    </div>
+    <div class="hero-bottom">CRAFTED WITH PASSION · SERVED WITH LOVE</div>
+  </section>
 
-    <!-- HERO SECTION -->
+  <section id="menu">
+    <div class="section-head reveal">
+      <div class="eyebrow">OUR SELECTION</div>
+      <h2>Made to be savored.</h2>
+      <p>Carefully crafted drinks, made just for you.</p>
+    </div>
 
-    <section class="hero" id="home">
+    <div class="menu-grid">
 
-      <div class="hero-content reveal">
-
-        <div class="eyebrow">
-          SPECIALTY COFFEE · EST. 2026
-        </div>
-
-        <h1>
-          Every cup.<br>
-          A little <span>magic.</span>
-        </h1>
-
-        <p>
-          More than coffee. A place to slow down,
-          connect, and enjoy the little moments
-          that make life beautiful.
-        </p>
-
-        <a href="#menu" class="primary-btn">
-          DISCOVER OUR MENU ↗
-        </a>
-
-      </div>
-
-      <div class="hero-bottom">
-        CRAFTED WITH PASSION · SERVED WITH LOVE
-      </div>
-
-    </section>
-
-    <!-- MENU SECTION -->
-
-    <section id="menu">
-
-      <div class="section-head reveal">
-
-        <div class="eyebrow">OUR SELECTION</div>
-
-        <h2>Made to be savored.</h2>
-
-        <p>
-          Carefully crafted drinks, made just for you.
-        </p>
-
-      </div>
-
-      <div class="menu-grid">
-
-        <article class="menu-card reveal">
-
-          <img
-            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85"
-            alt="Iced latte"
-          >
-
-          <div class="menu-info">
-            <h3>Iced Latte</h3>
-            <p>Rich espresso, silky milk and refreshing ice.</p>
+      <article class="menu-card reveal">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Iced latte">
+        <div class="menu-info">
+          <h3>Iced Latte</h3>
+          <p>Rich espresso, silky milk and refreshing ice.</p>
+          <div class="product-bottom">
             <span class="price">₴95</span>
+            <button class="add-to-cart" data-name="Iced Latte" data-price="95">ADD TO BAG +</button>
           </div>
+        </div>
+      </article>
 
-        </article>
-
-        <article class="menu-card reveal">
-
-          <img
-            src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85"
-            alt="Cappuccino"
-          >
-
-          <div class="menu-info">
-            <h3>Cappuccino</h3>
-            <p>Perfect espresso with smooth, creamy foam.</p>
+      <article class="menu-card reveal">
+        <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85" alt="Cappuccino">
+        <div class="menu-info">
+          <h3>Cappuccino</h3>
+          <p>Perfect espresso with smooth, creamy foam.</p>
+          <div class="product-bottom">
             <span class="price">₴85</span>
+            <button class="add-to-cart" data-name="Cappuccino" data-price="85">ADD TO BAG +</button>
           </div>
+        </div>
+      </article>
 
-        </article>
-
-        <article class="menu-card reveal">
-
-          <img
-            src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85"
-            alt="Espresso"
-          >
-
-          <div class="menu-info">
-            <h3>Classic Espresso</h3>
-            <p>Bold, intense and full of character.</p>
+      <article class="menu-card reveal">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" alt="Espresso">
+        <div class="menu-info">
+          <h3>Classic Espresso</h3>
+          <p>Bold, intense and full of character.</p>
+          <div class="product-bottom">
             <span class="price">₴65</span>
+            <button class="add-to-cart" data-name="Classic Espresso" data-price="65">ADD TO BAG +</button>
           </div>
+        </div>
+      </article>
 
-        </article>
-
-        <article class="menu-card reveal">
-
-          <img
-            src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85"
-            alt="Caramel coffee"
-          >
-
-          <div class="menu-info">
-            <h3>Caramel Latte</h3>
-            <p>Espresso, velvety milk and sweet caramel.</p>
+      <article class="menu-card reveal">
+        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85" alt="Caramel latte">
+        <div class="menu-info">
+          <h3>Caramel Latte</h3>
+          <p>Espresso, velvety milk and sweet caramel.</p>
+          <div class="product-bottom">
             <span class="price">₴110</span>
+            <button class="add-to-cart" data-name="Caramel Latte" data-price="110">ADD TO BAG +</button>
           </div>
+        </div>
+      </article>
 
-        </article>
-
-        <article class="menu-card reveal">
-
-          <img
-            src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85"
-            alt="Hot chocolate"
-          >
-
-          <div class="menu-info">
-            <h3>Hot Chocolate</h3>
-            <p>Deep chocolate flavor with creamy milk.</p>
+      <article class="menu-card reveal">
+        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85" alt="Hot chocolate">
+        <div class="menu-info">
+          <h3>Hot Chocolate</h3>
+          <p>Deep chocolate flavor with creamy milk.</p>
+          <div class="product-bottom">
             <span class="price">₴100</span>
+            <button class="add-to-cart" data-name="Hot Chocolate" data-price="100">ADD TO BAG +</button>
           </div>
+        </div>
+      </article>
 
-        </article>
-
-        <article class="menu-card reveal">
-
-          <img
-            src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=85"
-            alt="Coffee and pastry"
-          >
-
-          <div class="menu-info">
-            <h3>Morning Combo</h3>
-            <p>Your favorite coffee served with fresh pastry.</p>
+      <article class="menu-card reveal">
+        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=85" alt="Coffee and pastry">
+        <div class="menu-info">
+          <h3>Morning Combo</h3>
+          <p>Your favorite coffee served with fresh pastry.</p>
+          <div class="product-bottom">
             <span class="price">₴145</span>
+            <button class="add-to-cart" data-name="Morning Combo" data-price="145">ADD TO BAG +</button>
           </div>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- ABOUT SECTION -->
-
-    <section class="about" id="about">
-
-      <div class="reveal">
-
-        <img
-          src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85"
-          alt="Cozy coffee shop interior"
-        >
-
-      </div>
-
-      <div class="reveal">
-
-        <div class="eyebrow">OUR STORY</div>
-
-        <h2>A warm place in a busy world.</h2>
-
-        <p>
-          At EMBER, we believe great coffee is about
-          more than what's in your cup. It's about
-          the atmosphere, the people and the moments
-          we share.
-        </p>
-
-        <p>
-          Every bean is carefully selected.
-          Every drink is prepared with attention.
-          Every guest matters.
-        </p>
-
-        <a href="#contact" class="primary-btn">
-          COME SAY HELLO ↗
-        </a>
-
-      </div>
-
-    </section>
-
-    <!-- FEATURES SECTION -->
-
-    <section>
-
-      <div class="section-head reveal">
-
-        <div class="eyebrow">THE EMBER EXPERIENCE</div>
-
-        <h2>Little things. Big difference.</h2>
-
-      </div>
-
-      <div class="features">
-
-        <div class="feature reveal">
-          <span>☕</span>
-          <h3>Quality First</h3>
-          <p>Selected beans and carefully crafted drinks.</p>
         </div>
+      </article>
 
-        <div class="feature reveal">
-          <span>✦</span>
-          <h3>Made with Care</h3>
-          <p>Every cup gets the attention it deserves.</p>
-        </div>
+    </div>
+  </section>
 
-        <div class="feature reveal">
-          <span>♡</span>
-          <h3>Good Atmosphere</h3>
-          <p>A cozy place to meet, work and relax.</p>
-        </div>
+  <section class="about" id="about">
+    <div class="reveal">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85" alt="Cozy coffee shop interior">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">OUR STORY</div>
+      <h2>A warm place in a busy world.</h2>
+      <p>At EMBER, we believe great coffee is about more than what's in your cup. It's about the atmosphere, the people and the moments we share.</p>
+      <p>Every bean is carefully selected. Every drink is prepared with attention. Every guest matters.</p>
+      <a href="#contact" class="primary-btn">COME SAY HELLO ↗</a>
+    </div>
+  </section>
 
+  <section>
+    <div class="section-head reveal">
+      <div class="eyebrow">THE EMBER EXPERIENCE</div>
+      <h2>Little things. Big difference.</h2>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <span>☕</span>
+        <h3>Quality First</h3>
+        <p>Selected beans and carefully crafted drinks.</p>
       </div>
-
-    </section>
-
-    <!-- GALLERY SECTION -->
-
-    <section id="gallery">
-
-      <div class="section-head reveal">
-
-        <div class="eyebrow">A GLIMPSE INSIDE</div>
-
-        <h2>Moments at EMBER.</h2>
-
+      <div class="feature reveal">
+        <span>✦</span>
+        <h3>Made with Care</h3>
+        <p>Every cup gets the attention it deserves.</p>
       </div>
-
-      <div class="gallery reveal">
-
-        <img
-          src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=85"
-          alt="Coffee preparation"
-        >
-
-        <img
-          src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=85"
-          alt="Coffee shop"
-        >
-
-        <img
-          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85"
-          alt="Fresh coffee"
-        >
-
+      <div class="feature reveal">
+        <span>♡</span>
+        <h3>Good Atmosphere</h3>
+        <p>A cozy place to meet, work and relax.</p>
       </div>
+    </div>
+  </section>
 
-    </section>
+  <section id="gallery">
+    <div class="section-head reveal">
+      <div class="eyebrow">A GLIMPSE INSIDE</div>
+      <h2>Moments at EMBER.</h2>
+    </div>
+    <div class="gallery reveal">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=85" alt="Coffee preparation">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=85" alt="Coffee shop">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85" alt="Fresh coffee">
+    </div>
+  </section>
 
-    <!-- CONTACT SECTION -->
+  <section class="contact" id="contact">
+    <div class="eyebrow">YOUR TABLE IS WAITING</div>
+    <h2>Let's make it a good day.</h2>
+    <p>Great coffee. Good people. Better moments.<br>Come visit us.</p>
+    <a href="mailto:hello@example.com" class="primary-btn">GET IN TOUCH ↗</a>
+  </section>
 
-    <section class="contact" id="contact">
+</main>
 
-      <div class="eyebrow">
-        YOUR TABLE IS WAITING
-      </div>
+<footer>
+  <a href="#home" class="logo">EMBER<span>.</span></a>
+  <p>© 2026 EMBER COFFEE. CONCEPT PROJECT BY RUVEXAL.</p>
+  <p>CRAFTED WITH PASSION.</p>
+</footer>
 
-      <h2>Let's make it a good day.</h2>
+<!-- CART PANEL -->
 
-      <p>
-        Great coffee. Good people. Better moments.<br>
-        Come visit us.
-      </p>
+<div class="cart-overlay" id="cartOverlay"></div>
 
-      <a href="mailto:hello@example.com" class="primary-btn">
-        GET IN TOUCH ↗
-      </a>
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-heading">
+    <h2>Your Bag</h2>
+    <button id="cartClose" class="cart-close" type="button" aria-label="Close cart">✕</button>
+  </div>
 
-    </section>
+  <div id="cartItems" class="cart-items">
+    <p class="cart-empty">Your bag is currently empty.</p>
+  </div>
 
-  </main>
-
-  <!-- FOOTER -->
-
-  <footer>
-
-    <a href="#home" class="logo">EMBER<span>.</span></a>
-
-    <p>
-      © 2026 EMBER COFFEE. CONCEPT PROJECT BY RUVEXAL.
-    </p>
-
-    <p>CRAFTED WITH PASSION.</p>
-
-  </footer>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong id="cartTotal">₴0</strong>
+    </div>
+    <button id="checkoutButton" class="checkout-btn" type="button">CONTINUE TO CHECKOUT</button>
+  </div>
+</aside>
 
 </body>
 </html>
